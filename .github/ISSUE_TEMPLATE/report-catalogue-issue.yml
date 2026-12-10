@@ -1,0 +1,61 @@
+name: Report a catalogue issue
+description: Report incorrect metadata, a broken repository link, or a problem with the catalogue.
+title: "[Catalogue issue]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for catalogue data or website issues.
+
+        **Do not include passwords, API tokens, private keys, Trusted Contributor Keys, or private personal information.** Public issues are visible to everyone.
+
+        Do not use this form to publish sensitive vulnerability details. Use private vulnerability reporting if it is enabled.
+
+  - type: dropdown
+    id: issue_type
+    attributes:
+      label: Issue type
+      options:
+        - Incorrect mod information
+        - Broken repository link
+        - Duplicate catalogue entry
+        - Missing mod
+        - Website or display problem
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: mod_id
+    attributes:
+      label: Mod ID (if applicable)
+      description: The catalogue entry's ID, if this concerns a specific mod.
+      placeholder: example-mod
+    validations:
+      required: false
+
+  - type: input
+    id: page_or_repository
+    attributes:
+      label: Page or repository URL (optional)
+      placeholder: https://github.com/owner/repository
+    validations:
+      required: false
+
+  - type: textarea
+    id: details
+    attributes:
+      label: What is wrong?
+      description: Describe the issue and include reliable sources where possible.
+      placeholder: Explain the problem.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Suggested correction (optional)
+      description: If you know the correct information, provide it here.
+      placeholder: Suggested correction and supporting source.
+    validations:
+      required: false

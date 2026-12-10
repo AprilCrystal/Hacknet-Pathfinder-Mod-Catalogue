@@ -1,0 +1,104 @@
+name: Submit a mod
+description: Suggest a Hacknet modification for inclusion in the catalogue.
+title: "[Mod submission]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for suggesting a mod. This issue is a proposal, not an automatic catalogue entry. A maintainer will verify the information before making a change.
+
+        **Never enter a Trusted Contributor Key, password, API token, private key, or other secret here.** This is a public issue.
+
+  - type: input
+    id: mod_name
+    attributes:
+      label: Mod name
+      description: The public display name of the mod.
+      placeholder: Example Mod
+    validations:
+      required: true
+
+  - type: input
+    id: repository_url
+    attributes:
+      label: Repository URL
+      description: Link to the mod's source repository. Use HTTPS.
+      placeholder: https://github.com/owner/repository
+    validations:
+      required: true
+
+  - type: input
+    id: repository_owner
+    attributes:
+      label: Repository owner
+      description: GitHub username or organization that owns the repository.
+      placeholder: owner
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Briefly describe what the mod does. State what you know; do not guess.
+      placeholder: A short, factual description.
+      render: markdown
+    validations:
+      required: true
+
+  - type: input
+    id: category
+    attributes:
+      label: Suggested category
+      description: Use an existing category if one fits. The maintainer may normalize this value.
+      placeholder: Utilities
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Current version (optional)
+      description: Include only a version that can be verified from the project.
+      placeholder: 1.0.0
+    validations:
+      required: false
+
+  - type: input
+    id: supported_game_versions
+    attributes:
+      label: Supported Hacknet versions (optional)
+      description: Separate multiple versions with commas. Leave blank if unknown.
+      placeholder: 5.0, 5.1
+    validations:
+      required: false
+
+  - type: input
+    id: tags
+    attributes:
+      label: Suggested tags (optional)
+      description: Separate tags with commas.
+      placeholder: Utilities, Framework
+    validations:
+      required: false
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Verification notes or source links (optional)
+      description: Point to a README, release page, documentation, or other public source supporting the information above.
+      placeholder: Links or notes that help maintainers verify this submission.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Confirmations
+      options:
+        - label: I checked that this mod is not already listed in the catalogue.
+          required: true
+        - label: The information I provided is accurate to the best of my knowledge.
+          required: true
+        - label: I understand that maintainers may edit, defer, or decline this suggestion.
+          required: true
