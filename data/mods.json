@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "mods": [
+    {
+      "id": "coreutilshn",
+      "name": "CoreutilsHN",
+      "repositoryOwner": "MEMZ-CHROER",
+      "description": "",
+      "category": "Uncategorized",
+      "version": null,
+      "supportedGameVersions": [],
+      "tags": [],
+      "repository": "https://github.com/MEMZ-CHROER/CoreutilsHN"
+    }
+  ]
+}
