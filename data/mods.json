@@ -11,6 +11,19 @@
       "supportedGameVersions": [],
       "tags": [],
       "repository": "https://github.com/MEMZ-CHROER/CoreutilsHN"
+    },
+    {
+      "repositoryOwner": "AprilCrystal",
+      "id": "rtsp-pr-test",
+      "supportedGameVersions": [],
+      "version": null,
+      "category": "Testing",
+      "description": "Temporary integration test. Do not merge.",
+      "name": "RTSP PR Integration Test",
+      "repository": "https://github.com/AprilCrystal/rtsp-catalogue-pr-test",
+      "tags": [
+        "test"
+      ]
     }
   ]
 }
