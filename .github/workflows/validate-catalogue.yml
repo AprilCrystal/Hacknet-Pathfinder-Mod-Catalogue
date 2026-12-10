@@ -1,0 +1,46 @@
+
+name: Validate Mod Catalogue
+
+on:
+  pull_request:
+    paths:
+      - 'data/mods.json'
+      - 'schema/mods.schema.json'
+      - 'scripts/validate-catalogue.mjs'
+      - '.github/workflows/validate-catalogue.yml'
+
+  push:
+    branches:
+      - main
+    paths:
+      - 'data/mods.json'
+      - 'schema/mods.schema.json'
+      - 'scripts/validate-catalogue.mjs'
+      - '.github/workflows/validate-catalogue.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate Catalogue Data
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Validate JSON Schema
+        run: |
+          npx --yes ajv-cli@5 validate \
+            -s schema/mods.schema.json \
+            -d data/mods.json \
+            --all-errors
+
+      - name: Check duplicate entries
+        run: node scripts/validate-catalogue.mjs
