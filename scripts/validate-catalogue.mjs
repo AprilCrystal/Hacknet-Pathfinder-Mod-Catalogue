@@ -18,23 +18,54 @@ if (!Array.isArray(data.mods)) {
 const ids = new Set()
 const repositories = new Set()
 
-function normalizeRepository(value) {
-  const url = new URL(value)
 
-  if (url.protocol !== 'https:') {
-    throw new Error(`Invalid repository protocol: ${value}`)
+function normalizeRepository(value) {
+  let url
+
+  try {
+    url = new URL(value)
+  } catch {
+    throw new Error(`Invalid repository URL: ${value}`)
   }
 
-  url.hostname = url.hostname.toLowerCase()
-  url.pathname = url.pathname
-    .replace(/\/+$/, '')
-    .replace(/\.git$/i, '')
+  if (
+    url.protocol !== 'https:' ||
+    url.hostname.toLowerCase() !== 'github.com' ||
+    url.port ||
+    url.username ||
+    url.password ||
+    url.search ||
+    url.hash
+  ) {
+    throw new Error(
+      `Repository must use a clean GitHub HTTPS URL: ${value}`
+    )
+  }
 
-  url.search = ''
-  url.hash = ''
+  const segments = url.pathname
+    .split('/')
+    .filter(Boolean)
 
-  return url.href.toLowerCase()
+  if (segments.length !== 2) {
+    throw new Error(
+      `Repository URL must contain exactly owner/repository: ${value}`
+    )
+  }
+
+  const [owner, repository] = segments
+  const cleanRepository = repository.replace(/\.git$/i, '')
+
+  if (
+    !/^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$/.test(owner) ||
+    owner.includes('--') ||
+    !/^[A-Za-z0-9._-]{1,100}$/.test(cleanRepository)
+  ) {
+    throw new Error(`Invalid GitHub repository path: ${value}`)
+  }
+
+  return `https://github.com/${owner}/${cleanRepository}`.toLowerCase()
 }
+
 
 for (const [index, mod] of data.mods.entries()) {
   const position = index + 1
