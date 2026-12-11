@@ -68,7 +68,7 @@ GitHub Actions also runs catalogue validation for relevant pull requests and pus
 
 ## Contributor Keys
 
-Contributor Keys are optional. An administrator-issued Key with the required permissions can qualify a signed submission for format-only review. Other website submissions go through automated data checks and GitHub Codex review, then wait for a maintainer to merge. Use the R.T.S.P contributor account to manage your Keys or request renewal of an expired Key. Enter a Key only in the website's submission form.
+Contributor Keys are optional. An administrator-issued Key with the required permissions can qualify a signed submission for format-only review. Other website submissions go through automated data checks and Workers AI feedback, then wait for a maintainer to merge. Use the R.T.S.P contributor account to manage your Keys or request renewal of an expired Key. Enter a Key only in the website's submission form.
 
 ## Security and abuse reports
 
@@ -78,7 +78,7 @@ A catalogue entry is a reference to an external project, not an endorsement or a
 
 ## Review and merging
 
-All changes to the official catalogue are reviewed through pull requests. Automated checks validate the data structure and detect duplicate IDs and repository URLs. Codex leaves review feedback on pull requests. A maintainer reads that feedback before merging an ordinary submission. After an approved catalogue change lands here, the sync workflow updates the main R.T.S.P repository.
+All changes to the official catalogue are reviewed through pull requests. Automated checks validate the data structure and detect duplicate IDs and repository URLs. The R.T.S.P Worker posts automated feedback on ordinary website submissions. A maintainer decides whether to merge. After an approved catalogue change lands here, the sync workflow updates the main R.T.S.P repository.
 
 ## License status
 

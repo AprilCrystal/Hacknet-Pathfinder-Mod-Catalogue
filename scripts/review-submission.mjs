@@ -132,7 +132,7 @@ async function reviewSubmission() {
   if (!run) await waitForValidation(prPath, pr.head.sha, token)
   if ((await readSource('main')).sha !== current.sha) throw new Error('The catalogue changed during review.')
   if (lane === 'public') {
-    console.log('Catalogue checks passed. Awaiting Codex review and maintainer merge.')
+    console.log('Catalogue checks passed. Awaiting maintainer merge.')
     return
   }
   const merge = await github(`${prPath}/merge`, token, 'PUT', { sha: pr.head.sha, merge_method: 'merge' })
