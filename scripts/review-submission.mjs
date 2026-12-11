@@ -89,11 +89,23 @@ async function waitForValidation(prPath, head, token) {
 
 async function reviewSubmission() {
   const event = JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8'))
-  const number = event.pull_request?.number ?? Number(event.inputs?.pull_request)
-  if (!Number.isSafeInteger(number) || number < 1) throw new Error('A valid PR number is required.')
   const token = process.env.GITHUB_TOKEN
+  const run = event.workflow_run
+  let number = Number(event.inputs?.pull_request)
+  if (run) {
+    if (run.event !== 'pull_request' || run.conclusion !== 'success' ||
+        run.head_repository?.full_name !== source || !/^[a-f0-9]{40}$/.test(run.head_sha ?? '') ||
+        !/^catalogue\/(public|trusted)-(create|edit|batch)-\d+-[a-f0-9]{8}$/.test(run.head_branch ?? '')) return
+
+    const query = new URLSearchParams({ state: 'open', head: `AprilCrystal:${run.head_branch}`, base: 'main' })
+    const matching = await github(`/repos/${source}/pulls?${query}`, token)
+    if (matching.length !== 1) return
+    number = matching[0].number
+  }
+  if (!Number.isSafeInteger(number) || number < 1) throw new Error('A valid PR number is required.')
   const prPath = `/repos/${source}/pulls/${number}`
   const pr = await github(prPath, token)
+  if (run && (pr.head?.sha !== run.head_sha || pr.head?.ref !== run.head_branch)) return
   const lane = reviewLane(pr, process.env.CATALOGUE_REVIEW_SECRET)
   if (!lane) {
     console.log('PR is outside the automatic catalogue review flow.')
@@ -117,7 +129,7 @@ async function reviewSubmission() {
     throw new Error('The catalogue diff is empty or exceeds the batch limit.')
   }
   if (lane === 'public' && diff.deletions) throw new Error('Public submissions cannot delete catalogue entries.')
-  await waitForValidation(prPath, pr.head.sha, token)
+  if (!run) await waitForValidation(prPath, pr.head.sha, token)
   if ((await readSource('main')).sha !== current.sha) throw new Error('The catalogue changed during review.')
   if (lane === 'public') {
     console.log('Catalogue checks passed. Awaiting Codex review and maintainer merge.')

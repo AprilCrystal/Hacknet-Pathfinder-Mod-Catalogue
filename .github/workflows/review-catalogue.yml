@@ -1,10 +1,9 @@
 name: Review and sync catalogue
 
 on:
-  pull_request_target:
-    branches: [main]
-    types: [opened, reopened, synchronize]
-    paths: [data/mods.json]
+  workflow_run:
+    workflows: [Validate Mod Catalogue]
+    types: [completed]
   push:
     branches: [main]
     paths: [data/mods.json]
@@ -24,7 +23,13 @@ concurrency:
 
 jobs:
   review:
-    if: github.event_name == 'pull_request_target' || (github.event_name == 'workflow_dispatch' && inputs.pull_request != '')
+    if: >
+      (github.event_name == 'workflow_run' &&
+       github.event.workflow_run.event == 'pull_request' &&
+       github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.head_repository.full_name == github.repository &&
+       startsWith(github.event.workflow_run.head_branch, 'catalogue/')) ||
+      (github.event_name == 'workflow_dispatch' && inputs.pull_request != '')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
