@@ -1,7 +1,7 @@
 
 import fs from 'node:fs'
 
-const file = 'data/mods.json'
+const file = process.argv[2] ?? 'data/mods.json'
 
 const data = JSON.parse(
   fs.readFileSync(file, 'utf8')

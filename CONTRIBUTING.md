@@ -4,14 +4,11 @@ Thank you for helping improve the Hacknet Pathfinder Mod Catalogue.
 
 This repository maintains a public catalogue of Hacknet modifications. A submission is a proposal for inclusion; it is not automatically accepted or merged.
 
-## Ways to contribute
+## Submit catalogue changes
 
-You can contribute in either of these ways:
+Open the [R.T.S.P Contribute page](https://rtsp-aprilcrystal.com/contribute), sign in with GitHub, and open the catalogue editor. A contact email is required for every single or batch submission. The R.T.S.P Worker stores it for administrators and creates a pull request in this repository.
 
-1. **Submit a mod using GitHub Issues.** Use the **Submit a Mod** issue form. A maintainer will check the information and, if appropriate, prepare a change to `data/mods.json`.
-2. **Open a pull request.** Fork the repository, edit `data/mods.json`, run the validation commands below, and open a pull request against `main`.
-
-Please submit one logical change per pull request where practical. Avoid unrelated formatting changes.
+Keep contact details out of catalogue entries, issue forms, PR comments and commit messages. The review workflow receives the proposed catalogue changes and the signed review mode.
 
 ## Catalogue data format
 
@@ -60,7 +57,7 @@ npx --yes ajv-cli@5 validate -s schema/mods.schema.json -d data/mods.json --all-
 node scripts/validate-catalogue.mjs
 ```
 
-GitHub Actions also runs catalogue validation for relevant pull requests and pushes to `main`. A passing check is necessary but does not guarantee that a submission will be accepted; maintainers may request clarification or changes.
+GitHub Actions also runs catalogue validation for relevant pull requests and pushes to `main`. A passing format check is required. The signed website workflow applies the applicable review before automatically merging.
 
 ## Duplicate entries and updates
 
@@ -69,16 +66,9 @@ GitHub Actions also runs catalogue validation for relevant pull requests and pus
 - For an existing mod, propose an update to its existing entry rather than adding a duplicate.
 - Explain removals and substantial metadata changes in the pull request description.
 
-## Trusted Contributor Key
+## Contributor Keys
 
-Trusted Contributor access is a separate, optional workflow managed by the R.T.S.P submission service when that service is available.
-
-- Never include a Trusted Contributor Key in an issue, pull request, commit, screenshot, chat message, or public comment.
-- The public issue forms do not request or accept keys.
-- A Trusted Contributor Key does not grant permission to push directly to `main` or bypass required data validation.
-- Keys are intended to be verified privately by the service, with permissions and revocation handled outside this public repository.
-
-Until the private submission service is announced, use the normal issue or pull request process. Do not send a key to a maintainer through an improvised public channel.
+Contributor Keys are optional. An administrator-issued Key with the required permissions can qualify a signed submission for format-only review. Other website submissions go through automated data checks and AI review. Use the R.T.S.P contributor account to manage your Keys or request renewal of an expired Key. Enter a Key only in the website's submission form.
 
 ## Security and abuse reports
 
@@ -88,7 +78,7 @@ A catalogue entry is a reference to an external project, not an endorsement or a
 
 ## Review and merging
 
-All changes to the official catalogue are reviewed through pull requests. Automated checks validate the data structure and detect duplicate IDs and repository URLs. Maintainers make the final decision on acceptance and merging.
+All changes to the official catalogue are reviewed through pull requests. Automated checks validate the data structure and detect duplicate IDs and repository URLs. The automatic review workflow accepts signed website submissions. Maintainers can investigate submissions that remain open.
 
 ## License status
 

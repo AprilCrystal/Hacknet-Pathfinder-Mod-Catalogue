@@ -1,0 +1,72 @@
+name: Review and sync catalogue
+
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, reopened, synchronize]
+    paths: [data/mods.json]
+  push:
+    branches: [main]
+    paths: [data/mods.json]
+  workflow_dispatch:
+    inputs:
+      pull_request:
+        description: PR number to review. Leave blank to sync main only.
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rtsp-catalogue-review-and-sync
+  cancel-in-progress: false
+  queue: max
+
+jobs:
+  review:
+    if: github.event_name == 'pull_request_target' || (github.event_name == 'workflow_dispatch' && inputs.pull_request != '')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      checks: read
+      contents: write
+      pull-requests: write
+    outputs:
+      merged: ${{ steps.review.outputs.merged }}
+      deletion_base: ${{ steps.review.outputs.deletion_base }}
+      deletion_result: ${{ steps.review.outputs.deletion_result }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: review
+        run: node scripts/review-submission.mjs review
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          CATALOGUE_REVIEW_SECRET: ${{ secrets.CATALOGUE_REVIEW_SECRET }}
+          CATALOGUE_AI_REVIEW_API_KEY: ${{ secrets.CATALOGUE_AI_REVIEW_API_KEY }}
+          CATALOGUE_AI_REVIEW_MODEL: ${{ vars.CATALOGUE_AI_REVIEW_MODEL }}
+
+  sync:
+    needs: review
+    if: always() && (needs.review.outputs.merged == 'true' || github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.pull_request == ''))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/review-submission.mjs sync
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          MAIN_CATALOGUE_SYNC_TOKEN: ${{ secrets.MAIN_CATALOGUE_SYNC_TOKEN }}
+          APPROVED_DELETION_BASE: ${{ needs.review.outputs.deletion_base }}
+          APPROVED_DELETION_RESULT: ${{ needs.review.outputs.deletion_result }}
