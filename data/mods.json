@@ -627,6 +627,17 @@
       "supportedGameVersions": [],
       "tags": [],
       "repository": "https://github.com/AprilCrystal/NameSpaceFixForHacknet"
+    },
+    {
+      "id": "hacknet-wiki",
+      "name": "hacknet-wiki",
+      "repositoryOwner": "unhacknet",
+      "description": "RollWood",
+      "category": "Uncategorized",
+      "version": null,
+      "supportedGameVersions": [],
+      "tags": [],
+      "repository": "https://github.com/unhacknet/hacknet-wiki"
     }
   ]
 }
