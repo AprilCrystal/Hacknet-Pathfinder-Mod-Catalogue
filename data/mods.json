@@ -627,6 +627,17 @@
       "supportedGameVersions": [],
       "tags": [],
       "repository": "https://github.com/AprilCrystal/NameSpaceFixForHacknet"
+    },
+    {
+      "id": "rtsp-production-smoke-test",
+      "name": "R.T.S.P production smoke test — do not merge",
+      "repositoryOwner": "AprilCrystal",
+      "description": "Temporary fixture used to verify Codex automatic review for a bot-created catalogue PR. This entry must not be merged.",
+      "category": "Tools",
+      "version": null,
+      "supportedGameVersions": [],
+      "tags": [],
+      "repository": "https://github.com/AprilCrystal/Hacknet-Pathfinder-Mod-Catalogue"
     }
   ]
 }
