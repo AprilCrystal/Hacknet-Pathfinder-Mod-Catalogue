@@ -48,8 +48,6 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
           CATALOGUE_REVIEW_SECRET: ${{ secrets.CATALOGUE_REVIEW_SECRET }}
-          CATALOGUE_AI_REVIEW_API_KEY: ${{ secrets.CATALOGUE_AI_REVIEW_API_KEY }}
-          CATALOGUE_AI_REVIEW_MODEL: ${{ vars.CATALOGUE_AI_REVIEW_MODEL }}
 
   sync:
     needs: review

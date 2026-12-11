@@ -57,7 +57,7 @@ npx --yes ajv-cli@5 validate -s schema/mods.schema.json -d data/mods.json --all-
 node scripts/validate-catalogue.mjs
 ```
 
-GitHub Actions also runs catalogue validation for relevant pull requests and pushes to `main`. A passing format check is required. The signed website workflow applies the applicable review before automatically merging.
+GitHub Actions also runs catalogue validation for relevant pull requests and pushes to `main`. A passing format check is required. The signed website workflow automatically merges eligible administrator-key submissions. Ordinary submissions stay open for a maintainer.
 
 ## Duplicate entries and updates
 
@@ -68,7 +68,7 @@ GitHub Actions also runs catalogue validation for relevant pull requests and pus
 
 ## Contributor Keys
 
-Contributor Keys are optional. An administrator-issued Key with the required permissions can qualify a signed submission for format-only review. Other website submissions go through automated data checks and AI review. Use the R.T.S.P contributor account to manage your Keys or request renewal of an expired Key. Enter a Key only in the website's submission form.
+Contributor Keys are optional. An administrator-issued Key with the required permissions can qualify a signed submission for format-only review. Other website submissions go through automated data checks and GitHub Codex review, then wait for a maintainer to merge. Use the R.T.S.P contributor account to manage your Keys or request renewal of an expired Key. Enter a Key only in the website's submission form.
 
 ## Security and abuse reports
 
@@ -78,7 +78,7 @@ A catalogue entry is a reference to an external project, not an endorsement or a
 
 ## Review and merging
 
-All changes to the official catalogue are reviewed through pull requests. Automated checks validate the data structure and detect duplicate IDs and repository URLs. The automatic review workflow accepts signed website submissions. Maintainers can investigate submissions that remain open.
+All changes to the official catalogue are reviewed through pull requests. Automated checks validate the data structure and detect duplicate IDs and repository URLs. Codex leaves review feedback on pull requests. A maintainer reads that feedback before merging an ordinary submission. After an approved catalogue change lands here, the sync workflow updates the main R.T.S.P repository.
 
 ## License status
 
