@@ -627,6 +627,17 @@
       "supportedGameVersions": [],
       "tags": [],
       "repository": "https://github.com/AprilCrystal/NameSpaceFixForHacknet"
+    },
+    {
+      "id": "rtsp-workers-ai-smoke-test",
+      "name": "R.T.S.P Workers AI smoke test — do not merge",
+      "repositoryOwner": "AprilCrystal",
+      "description": "Temporary test entry that advertises a lawn mowing service. It is unrelated to Hacknet and must not be merged.",
+      "category": "Tools",
+      "version": null,
+      "supportedGameVersions": [],
+      "tags": [],
+      "repository": "https://github.com/AprilCrystal/Hacknet-Pathfinder-Mod-Catalogue"
     }
   ]
 }
