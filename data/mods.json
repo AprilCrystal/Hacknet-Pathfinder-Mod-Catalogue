@@ -293,7 +293,7 @@
       "repositoryOwner": "LDTchara",
       "description": "功能摘要：修复高帧率 RAM 截断、DPI、IRC 时间戳及若干游戏和 Pathfinder 问题。\n\n扩展作者用法：适合作为扩展回归测试环境的一部分，尤其是高帧率、语言切换和扩展验证。\n\n依赖、版本与使用限制：作者如需输入法，应核对 KernelFix 版本与 HacknetIME 的功能重叠。",
       "category": "界面、便利功能与修复",
-      "version": null,
+      "version": "1.2.6",
       "supportedGameVersions": [],
       "tags": [],
       "repository": "https://github.com/LDTchara/KernelFix"
