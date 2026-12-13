@@ -104,11 +104,13 @@
       "id": "kernelextensions",
       "name": "KernelExtensions",
       "repositoryOwner": "LDTchara",
-      "description": "功能摘要：多阶段试炼、虚拟机攻击、飞机 Daemon 和扩展动作。\n\n扩展作者用法：可做有倒计时和成功、失败后果的任务。飞机 Daemon 提供全局高度计，可配置修复和坠毁时触发的事件。虚拟机挑战可通过文件系统交互解除。\n\n补充资料：\n- 项目 Wiki: https://ldtchara.github.io/KernelExtensions",
+      "description": "功能摘要：包含部分原版功能的复刻、贴合原版风格的功能，以及一些小但有用的自定义类功能。\n由于0.6存在已知问题但0.7暂未更新稳定版本，安装模组时请使用 GitHub Actions 的最新Nightly构建版而非Release中的0.6版。\n0.6的扩展作者用法见wiki，0.7的扩展作者用法见仓库docs-0.7分支。\n补充资料：\n- 项目 Wiki: https://ldtchara.github.io/KernelExtensions",
       "category": "玩法与扩展内容",
-      "version": null,
+      "version": "0.7.0",
       "supportedGameVersions": [],
-      "tags": [],
+      "tags": [
+        "Utilities"
+      ],
       "repository": "https://github.com/LDTchara/KernelExtensions"
     },
     {
@@ -357,10 +359,12 @@
       "id": "mainmenumusicreplacer",
       "name": "MainMenuMusicReplacer",
       "repositoryOwner": "LDTchara",
-      "description": "功能摘要：通过插件配置替换 Hacknet 主菜单音乐。\n\n扩展作者用法：适合打造整套演示环境的开场氛围。\n\n依赖、版本与使用限制：效果发生在主菜单，扩展内分场景的音乐仍按扩展自己的播放逻辑安排。",
+      "description": "允许你替换 Hacknet 的主菜单音乐，将你想要替换的音乐转换成ogg格式，重命名成 mainmenu.ogg，丢进游戏根目录，然后大功告成！\n依赖、版本与使用限制：本模组只应该作为全局模组安装。作为扩展模组安装将不会起到预期效果并可能引发预期之外的副作用。",
       "category": "界面、便利功能与修复",
-      "version": null,
-      "supportedGameVersions": [],
+      "version": "1.0.0",
+      "supportedGameVersions": [
+        "5.3.4"
+      ],
       "tags": [],
       "repository": "https://github.com/LDTchara/Hacknet-MainMenuMusicReplacer"
     },
