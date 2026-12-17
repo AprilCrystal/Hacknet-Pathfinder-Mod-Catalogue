@@ -633,6 +633,17 @@
       "supportedGameVersions": [],
       "tags": [],
       "repository": "https://github.com/AprilCrystal/NameSpaceFixForHacknet"
+    },
+    {
+      "id": "testmod",
+      "name": "TestMod",
+      "repositoryOwner": "AprilCrystal",
+      "description": "TEST FOR PR",
+      "category": "Uncategorized",
+      "version": null,
+      "supportedGameVersions": [],
+      "tags": [],
+      "repository": "https://github.com/AprilCrystal/dsh-client-ui-font-scale"
     }
   ]
 }
