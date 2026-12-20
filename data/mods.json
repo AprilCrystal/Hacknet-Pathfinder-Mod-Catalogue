@@ -21,7 +21,16 @@
       "version": null,
       "supportedGameVersions": [],
       "tags": [],
-      "repository": "https://github.com/LDTchara/Hacknet-Connected"
+      "repository": "https://github.com/LDTchara/Hacknet-Connected",
+      "dependencies": [
+        {
+          "id": "hacknet-pathfinder"
+        },
+        {
+          "name": ".NET 8 Runtime (Terminal host)",
+          "url": "https://dotnet.microsoft.com/en-us/download/dotnet/8.0"
+        }
+      ]
     },
     {
       "id": "taxcrewlink",
@@ -54,7 +63,12 @@
       "version": null,
       "supportedGameVersions": [],
       "tags": [],
-      "repository": "https://github.com/AutumnRivers/HacknetAP"
+      "repository": "https://github.com/AutumnRivers/HacknetAP",
+      "dependencies": [
+        {
+          "id": "hacknet-pathfinder"
+        }
+      ]
     },
     {
       "id": "stuxnethn",
@@ -76,7 +90,12 @@
       "version": null,
       "supportedGameVersions": [],
       "tags": [],
-      "repository": "https://github.com/prodzpod/ZeroDayToolKit"
+      "repository": "https://github.com/prodzpod/ZeroDayToolKit",
+      "dependencies": [
+        {
+          "id": "hacknet-pathfinder"
+        }
+      ]
     },
     {
       "id": "xmod",
@@ -111,7 +130,12 @@
       "tags": [
         "Utilities"
       ],
-      "repository": "https://github.com/LDTchara/KernelExtensions"
+      "repository": "https://github.com/LDTchara/KernelExtensions",
+      "dependencies": [
+        {
+          "id": "hacknet-pathfinder"
+        }
+      ]
     },
     {
       "id": "taxcore",
@@ -122,7 +146,12 @@
       "version": null,
       "supportedGameVersions": [],
       "tags": [],
-      "repository": "https://github.com/Dsl114514/TAXCore"
+      "repository": "https://github.com/Dsl114514/TAXCore",
+      "dependencies": [
+        {
+          "id": "hacknet-pathfinder"
+        }
+      ]
     },
     {
       "id": "tempestgadgets",
@@ -300,7 +329,12 @@
         "5.3.4"
       ],
       "tags": [],
-      "repository": "https://github.com/LDTchara/KernelFix"
+      "repository": "https://github.com/LDTchara/KernelFix",
+      "dependencies": [
+        {
+          "id": "hacknet-pathfinder"
+        }
+      ]
     },
     {
       "id": "hacknetaccess",
@@ -322,7 +356,12 @@
       "version": null,
       "supportedGameVersions": [],
       "tags": [],
-      "repository": "https://github.com/LDTchara/HacknetIME"
+      "repository": "https://github.com/LDTchara/HacknetIME",
+      "dependencies": [
+        {
+          "id": "hacknet-pathfinder"
+        }
+      ]
     },
     {
       "id": "hacknetfontreplace",
@@ -344,7 +383,12 @@
       "version": null,
       "supportedGameVersions": [],
       "tags": [],
-      "repository": "https://github.com/LDTchara/Hacknet-IRC-Enhancements"
+      "repository": "https://github.com/LDTchara/Hacknet-IRC-Enhancements",
+      "dependencies": [
+        {
+          "id": "hacknet-pathfinder"
+        }
+      ]
     },
     {
       "id": "hacknetirclink",
@@ -456,7 +500,12 @@
       "version": null,
       "supportedGameVersions": [],
       "tags": [],
-      "repository": "https://github.com/fengxu-30338/HacknetHotReplace"
+      "repository": "https://github.com/fengxu-30338/HacknetHotReplace",
+      "dependencies": [
+        {
+          "id": "hacknet-pathfinder"
+        }
+      ]
     },
     {
       "id": "hacknetextensioni18n",
