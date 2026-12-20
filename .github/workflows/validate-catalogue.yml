@@ -9,6 +9,7 @@ on:
       - 'data/mods.json'
       - 'schema/mods.schema.json'
       - 'scripts/validate-catalogue.mjs'
+      - 'scripts/dependencies.mjs'
       - '.github/workflows/validate-catalogue.yml'
 
   push:
@@ -18,6 +19,7 @@ on:
       - 'data/mods.json'
       - 'schema/mods.schema.json'
       - 'scripts/validate-catalogue.mjs'
+      - 'scripts/dependencies.mjs'
       - '.github/workflows/validate-catalogue.yml'
 
 permissions:

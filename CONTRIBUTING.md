@@ -25,6 +25,17 @@ Maintainers can rerun **Review and publish mod details** on main with the PR num
 
 ## Catalogue data format
 
+Schema v1 accepts optional `dependencies`. Leave it out when requirements are unknown. Only record required runtime dependencies verified in upstream installation instructions or release notes. Include the evidence in the PR. Prefer catalogue IDs. For example, an entry requiring Pathfinder and an external runtime can use
+
+```json
+"dependencies": [
+  { "id": "hacknet-pathfinder" },
+  { "name": ".NET 8 Runtime", "url": "https://dotnet.microsoft.com/en-us/download/dotnet/8.0" }
+]
+```
+
+External links must use HTTPS without embedded credentials. Duplicate targets, self-references and missing IDs are invalid. Update inbound references before removing a mod or in the same change. Cycles are reported for review without blocking the change. On site edits use an explicit empty list to clear known dependencies. Omission preserves existing links for older clients.
+
 The catalogue currently uses Schema v1:
 
 ```json

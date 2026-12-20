@@ -1,5 +1,6 @@
 
 import fs from 'node:fs'
+import { catalogueDependencyError, dependencyIndex } from './dependencies.mjs'
 
 const file = process.argv[2] ?? 'data/mods.json'
 
@@ -101,6 +102,12 @@ for (const [index, mod] of data.mods.entries()) {
   repositories.add(repository)
 }
 
+const problem = catalogueDependencyError(data.mods)
+if (problem) throw new Error(problem)
+const graph = dependencyIndex(data.mods)
+for (const id of ids) {
+  if (graph.hasCycle(id)) console.warn('Circular dependency involving ' + id)
+}
 console.log('Catalogue validation passed.')
 console.log(`Total entries: ${data.mods.length}`)
 console.log(`Unique IDs: ${ids.size}`)
