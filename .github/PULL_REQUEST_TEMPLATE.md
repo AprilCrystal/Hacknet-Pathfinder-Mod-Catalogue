@@ -6,11 +6,14 @@ Describe the catalogue change and why it is needed.
 
 - [ ] Add a mod entry
 - [ ] Update an existing entry
+- [ ] Propose mod details (one new JSON under `proposals/details/`, no catalogue edits)
 - [ ] Remove an entry
 - [ ] Change schema or validation tooling
 - [ ] Other
 
 ## Validation
+
+For details only, specify the mod ID, base version, supporting evidence and the reason for the change. Follow the bot link for site approval of the current commit before merge. Skip the catalogue-only checks below.
 
 - [ ] `data/mods.json` follows Schema v1.
 - [ ] IDs are unique.

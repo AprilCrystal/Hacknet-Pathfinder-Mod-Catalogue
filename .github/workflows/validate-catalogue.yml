@@ -4,6 +4,8 @@ name: Validate Mod Catalogue
 on:
   pull_request:
     paths:
+      - 'proposals/details/**'
+      - 'scripts/*detail*.mjs'
       - 'data/mods.json'
       - 'schema/mods.schema.json'
       - 'scripts/validate-catalogue.mjs'
@@ -29,6 +31,9 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -44,3 +49,8 @@ jobs:
 
       - name: Check duplicate entries
         run: node scripts/validate-catalogue.mjs
+        env:
+          DETAIL_BASE: ${{ github.event.pull_request.base.sha }}
+
+      - name: Test detail checks and catalogue separation
+        run: node --test scripts/test-details.mjs

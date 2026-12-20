@@ -10,6 +10,19 @@ Open the [R.T.S.P Contribute page](https://rtsp-aprilcrystal.com/contribute), si
 
 Keep contact details out of catalogue entries, issue forms, PR comments and commit messages. The review workflow receives the proposed catalogue changes and the signed review mode.
 
+## Propose long-form mod details
+
+Sign in on the mod's details page and choose **Suggest changes via PR**. Compare the published and proposed Markdown. The site bot creates a public PR on a dedicated `details/` branch. Your GitHub login and numeric ID are public. Never include contact details, credentials or private notes.
+
+To open a manual PR, use the editor's manual option or follow these steps.
+
+1. Read `https://rtsp-aprilcrystal.com/api/details?id=hacknet-pathfinder` with your target ID. Copy the current `detail.version` (0 for an empty initial record) and start from `detail.body`.
+2. Add exactly one regular UTF-8 file at `proposals/details/<modId>/<proposalId>.json`. Use a fresh UUID for the proposal ID. Copy the [example](.github/detail-example.json) and replace the values. Only `modId`, `baseVersion` and `body` are allowed. Submit the full new body, up to 20,000 UTF-16 units and 128 KiB for the file. An empty string proposes clearing the description. Use Markdown with HTTP(S) links, no active HTML. Do not change the short description, catalogue data, scripts or prior proposal files.
+3. Open against main. Include evidence for compatibility, authorship or version claims. GitHub checks the file and live base version. Follow the automated review link. A contributor to that mod's source repository or a site administrator must approve this exact commit on R.T.S.P. Resolve drafts first. Changes require another review.
+4. A maintainer merges the approved PR. Ordinary catalogue automation cannot approve or merge it. The trusted workflow verifies the final file, approval and current version before updating D1. Unapproved merges do not publish. For a conflict, start again from the latest version with a new proposal ID.
+
+Maintainers can rerun **Review and publish mod details** on main with the PR number after an outage. The callback is signed with the existing catalogue review secret and derives the PR state from GitHub. Replays never reapply a published proposal. Only the trusted main scripts receive credentials. The separate PR checks run read-only. Never check out a PR head in the trusted job.
+
 ## Catalogue data format
 
 The catalogue currently uses Schema v1:

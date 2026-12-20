@@ -1,0 +1,43 @@
+name: Review and publish mod details
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, reopened, synchronize, ready_for_review, closed]
+    paths: ['proposals/details/**']
+  workflow_dispatch:
+    inputs:
+      pull_request:
+        description: Detail PR number to reconcile
+        required: true
+        type: string
+  push:
+    branches: [main]
+    paths: ['.github/workflows/review-details.yml', 'scripts/notify-details.mjs']
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: detail-pr-${{ github.event.pull_request.number || inputs.pull_request || 'health' }}
+  cancel-in-progress: false
+
+jobs:
+  reconcile:
+    if: github.repository == 'AprilCrystal/Hacknet-Pathfinder-Mod-Catalogue' && (github.event_name == 'pull_request_target' || github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # Never check out a PR head, run proposal code or download artifacts from PR jobs.
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/heads/main
+          persist-credentials: false
+          sparse-checkout: scripts
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/review-submission.mjs details
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          CATALOGUE_REVIEW_SECRET: ${{ secrets.CATALOGUE_REVIEW_SECRET }}

@@ -166,3 +166,7 @@ async function syncMain() {
 
 if (process.argv[2] === 'review') await reviewSubmission()
 if (process.argv[2] === 'sync') await syncMain()
+if (process.argv[2] === 'details') {
+  const { reconcile } = await import('./notify-details.mjs')
+  await reconcile(JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8')), github)
+}

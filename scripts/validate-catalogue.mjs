@@ -16,6 +16,10 @@ if (!Array.isArray(data.mods)) {
 }
 
 const ids = new Set()
+if (process.env.DETAIL_BASE) {
+  const { validateDetails } = await import('./validate-details.mjs')
+  await validateDetails(data, process.env.DETAIL_BASE)
+}
 const repositories = new Set()
 
 
