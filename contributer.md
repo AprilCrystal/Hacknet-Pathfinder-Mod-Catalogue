@@ -8,6 +8,17 @@
 
 This record acknowledges contributions to the catalogue. It does not grant website permissions.
 
+<!-- merged-pr-credits -->
+## Merged pull requests
+
+| Contributor | GitHub user ID | Pull requests |
+| --- | --- | --- |
+| [@AprilCrystal](https://github.com/AprilCrystal) | 80617439 | [#6](https://github.com/AprilCrystal/Hacknet-Pathfinder-Mod-Catalogue/pull/6) |
+| [@LDTchara](https://github.com/LDTchara) | 131898905 | [#10](https://github.com/AprilCrystal/Hacknet-Pathfinder-Mod-Catalogue/pull/10) [#11](https://github.com/AprilCrystal/Hacknet-Pathfinder-Mod-Catalogue/pull/11) [#12](https://github.com/AprilCrystal/Hacknet-Pathfinder-Mod-Catalogue/pull/12) |
+
+Pending attribution · [#5](https://github.com/AprilCrystal/Hacknet-Pathfinder-Mod-Catalogue/pull/5)
+<!-- /merged-pr-credits -->
+
 ## Contributor Key access
 
 Only the site owner approves access. Add one numeric GitHub user ID per
