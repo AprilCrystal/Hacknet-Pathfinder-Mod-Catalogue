@@ -7,3 +7,11 @@
 | [@LDTchara](https://github.com/LDTchara) | 131898905 | Reported the scrolling bug and proposed improvements to sorting, localization, change history, dependencies, compatibility information, ratings, comments and contributor attribution. | [#14](https://github.com/AprilCrystal/Hacknet-Pathfinder-Mod-Catalogue/issues/14) [#15](https://github.com/AprilCrystal/Hacknet-Pathfinder-Mod-Catalogue/issues/15) [#16](https://github.com/AprilCrystal/Hacknet-Pathfinder-Mod-Catalogue/issues/16) [#17](https://github.com/AprilCrystal/Hacknet-Pathfinder-Mod-Catalogue/issues/17) [#18](https://github.com/AprilCrystal/Hacknet-Pathfinder-Mod-Catalogue/issues/18) [#19](https://github.com/AprilCrystal/Hacknet-Pathfinder-Mod-Catalogue/issues/19) [#20](https://github.com/AprilCrystal/Hacknet-Pathfinder-Mod-Catalogue/issues/20) [#21](https://github.com/AprilCrystal/Hacknet-Pathfinder-Mod-Catalogue/issues/21) [#22](https://github.com/AprilCrystal/Hacknet-Pathfinder-Mod-Catalogue/issues/22) |
 
 This record acknowledges contributions to the catalogue. It does not grant website permissions.
+
+## Contributor Key access
+
+Only the site owner approves access. Add one numeric GitHub user ID per
+Markdown bullet under the heading below. Keep contribution credits above
+this section. An empty list grants no self-service Key management access.
+
+## Approved GitHub IDs
