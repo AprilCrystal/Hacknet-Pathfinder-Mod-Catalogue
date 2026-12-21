@@ -77,6 +77,20 @@
           },
           "uniqueItems": true
         },
+        "compatibilityEvidence": {
+          "type": "array", "maxItems": 24, "uniqueItems": true,
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["target","version"],
+            "anyOf": [{"required":["url"]},{"required":["note"]}],
+            "properties": {
+              "target": {"enum":["game","pathfinder"]},
+              "version": {"type":"string","minLength":1,"maxLength":80},
+              "url": {"type":"string","pattern":"^https://\\S+$","maxLength":2048},
+              "note": {"type":"string","pattern":"\\S","maxLength":500}
+            }
+          }
+        },
         "dependencies": {
           "type": "array",
           "uniqueItems": true,

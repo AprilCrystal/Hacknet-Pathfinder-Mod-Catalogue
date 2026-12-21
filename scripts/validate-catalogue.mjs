@@ -1,5 +1,6 @@
 
 import fs from 'node:fs'
+import { compatibilityError } from './compatibility.mjs'
 import { catalogueDependencyError, dependencyIndex } from './dependencies.mjs'
 
 const file = process.argv[2] ?? 'data/mods.json'
@@ -74,6 +75,8 @@ function normalizeRepository(value) {
 
 for (const [index, mod] of data.mods.entries()) {
   const position = index + 1
+  const evidence = compatibilityError(mod)
+  if (evidence) throw new Error('Entry '+position+': '+evidence)
 
   if (ids.has(mod.id)) {
     throw new Error(

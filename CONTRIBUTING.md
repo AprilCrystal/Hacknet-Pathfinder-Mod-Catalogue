@@ -10,6 +10,10 @@ Open the [R.T.S.P Contribute page](https://rtsp-aprilcrystal.com/contribute), si
 
 Keep contact details out of catalogue entries, issue forms, PR comments and commit messages. The review workflow receives the proposed catalogue changes and the signed review mode.
 
+### Compatibility evidence
+
+Optional `compatibilityEvidence` is an array of up to 24 objects. Each has a `target` of `game` or `pathfinder`, a `version`, and at least one HTTPS `url` or plain-text `note`. Game evidence must match a value in `supportedGameVersions`. A loader requirement never implies a Hacknet game version. Cite the exact README or release and distinguish an upstream requirement from your own test result. Leave unsupported claims out.
+
 ### Website submissions
 
 Use the Key input only. Do not include a Key in files, screenshots, commit messages, PR text or comments. A valid Key bound to your account and covering all edits can qualify for automatic merge after validation and content moderation. Unbound legacy Keys require maintainer review. Deletions require an administrator-issued Key bound to your account with delete permission.
