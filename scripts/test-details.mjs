@@ -23,7 +23,7 @@ test('detail branches are outside the trusted catalogue merge lane', () => {
   pr.head.ref='catalogue/trusted-edit-12345678-abcd1234'
   const marker=createHmac('sha256',secret).update(JSON.stringify(['rtsp-catalogue-review-v1',repo,'main',pr.head.ref,pr.head.sha,'trusted'])).digest('hex')
   pr.body='<!-- rtsp-review-v1:'+marker+' -->'
-  assert.equal(reviewLane(pr,secret),'trusted')
+  assert.equal(reviewLane(pr,secret),null)
 })
 
 test('signed callback links the correct mod and explains conflicts',async t=>{

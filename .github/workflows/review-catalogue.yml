@@ -53,6 +53,12 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
           CATALOGUE_REVIEW_SECRET: ${{ secrets.CATALOGUE_REVIEW_SECRET }}
+      - name: Credit automatically merged submissions
+        if: steps.review.outputs.merged == 'true'
+        run: node scripts/review-submission.mjs credits
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          CATALOGUE_REVIEW_SECRET: ${{ secrets.CATALOGUE_REVIEW_SECRET }}
 
   sync:
     needs: review

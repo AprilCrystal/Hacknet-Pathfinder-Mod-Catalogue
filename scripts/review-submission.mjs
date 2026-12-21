@@ -1,4 +1,5 @@
 import { createHmac, timingSafeEqual } from 'node:crypto'
+import { verifiedIdentity, moderate } from './identity.mjs'
 import { execFileSync } from 'node:child_process'
 import { appendFileSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -31,6 +32,10 @@ export function reviewLane(pr, secret) {
       pr.base?.ref !== 'main' || pr.base?.repo?.full_name !== source ||
       pr.head?.repo?.full_name !== source || !/^[a-f0-9]{40}$/.test(pr.head?.sha ?? '')) return null
   const lane = pr.head.ref?.match(/^catalogue\/(public|trusted)-(create|edit|batch)-\d+-[a-f0-9]{8}$/)?.[1]
+  const signed = verifiedIdentity(pr,secret)
+  if (signed && signed.review === lane) return lane
+  // Old signatures have no bound PR number or verifiable current Key.
+  if (lane !== 'public') return null
   const marker = pr.body?.match(/<!-- rtsp-review-v1:([a-f0-9]{64}) -->/g)
   if (!lane || marker?.length !== 1) return null
   const supplied = Buffer.from(marker[0].slice('<!-- rtsp-review-v1:'.length, -4), 'hex')
@@ -58,7 +63,8 @@ export function catalogueDiff(current, candidate) {
   return {
     changes: candidate.mods.flatMap(entry => {
       const before = previous.get(entry.id)
-      if (before && Object.keys(entry).every(field => JSON.stringify(entry[field]) === JSON.stringify(before[field]))) return []
+      if (before && Object.keys(entry).length===Object.keys(before).length &&
+          Object.keys(entry).every(field => JSON.stringify(entry[field]) === JSON.stringify(before[field]))) return []
       return [before ? { action: 'edit', before, after: entry } : { action: 'create', after: entry }]
     }),
     deletions: current.mods.filter(entry => !next.has(entry.id)).length
@@ -135,6 +141,10 @@ async function reviewSubmission() {
     console.log('Catalogue checks passed. Awaiting maintainer merge.')
     return
   }
+  await moderate(pr,diff,process.env.CATALOGUE_REVIEW_SECRET)
+  const latest = await github(prPath,token)
+  if (latest.head.sha !== pr.head.sha || reviewLane(latest,process.env.CATALOGUE_REVIEW_SECRET)!=='trusted' ||
+      (await readSource('main')).sha !== current.sha) throw new Error('Review is stale. Restart validation.')
   const merge = await github(`${prPath}/merge`, token, 'PUT', { sha: pr.head.sha, merge_method: 'merge' })
   if (!merge.merged) throw new Error('GitHub did not merge the reviewed commit.')
   appendFileSync(process.env.GITHUB_OUTPUT, 'merged=true\n')
@@ -165,6 +175,11 @@ async function syncMain() {
 }
 
 if (process.argv[2] === 'review') await reviewSubmission()
+if (process.argv[2] === 'probe') await moderate(null,null,process.env.CATALOGUE_REVIEW_SECRET)
+if (process.argv[2] === 'credits') {
+  const { syncCredits } = await import('./credits.mjs')
+  await syncCredits(github,process.env.GITHUB_TOKEN,process.env.CATALOGUE_REVIEW_SECRET)
+}
 if (process.argv[2] === 'sync') await syncMain()
 if (process.argv[2] === 'details') {
   const { reconcile } = await import('./notify-details.mjs')

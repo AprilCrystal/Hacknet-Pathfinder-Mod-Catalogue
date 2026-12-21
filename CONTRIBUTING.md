@@ -10,6 +10,14 @@ Open the [R.T.S.P Contribute page](https://rtsp-aprilcrystal.com/contribute), si
 
 Keep contact details out of catalogue entries, issue forms, PR comments and commit messages. The review workflow receives the proposed catalogue changes and the signed review mode.
 
+### Website submissions
+
+Use the Key input only. Do not include a Key in files, screenshots, commit messages, PR text or comments. A valid Key bound to your account and covering all edits can qualify for automatic merge after validation and content moderation. Unbound legacy Keys require maintainer review. Deletions require an administrator-issued Key bound to your account with delete permission.
+
+The site signs the PR number, head SHA, branch, review mode and submitting account. Editing a signed branch invalidates automatic review. Resubmit changed content through the site. The original author uses a GitHub noreply address. Prefer merge commits to preserve authorship. The bot remains the committer and PR opener.
+
+Merged PRs are reconciled into `contributer.md`. Automation replaces only the marked credits block. Unverified bot submissions remain pending attribution. Credits never grant Key privileges. A scheduled run repairs missed events and manual runs can retry failures.
+
 ## Propose long-form mod details
 
 Sign in on the mod's details page and choose **Suggest changes via PR**. Compare the published and proposed Markdown. The site bot creates a public PR on a dedicated `details/` branch. Your GitHub login and numeric ID are public. Never include contact details, credentials or private notes.
