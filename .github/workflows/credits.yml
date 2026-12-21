@@ -1,16 +1,10 @@
 name: Reconcile catalogue contributors
 on:
-  pull_request_target:
-    types: [closed]
   workflow_dispatch:
   schedule:
     - cron: '23 4 * * *'
   push:
     branches: [main]
-    paths:
-      - '.github/workflows/credits.yml'
-      - 'scripts/credits.mjs'
-      - 'scripts/identity.mjs'
 permissions:
   contents: write
   pull-requests: read
@@ -19,7 +13,6 @@ concurrency:
   cancel-in-progress: false
 jobs:
   reconcile:
-    if: github.event_name != 'pull_request_target' || github.event.pull_request.merged == true
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -36,7 +29,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
           CATALOGUE_REVIEW_SECRET: ${{ secrets.CATALOGUE_REVIEW_SECRET }}
-      - if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+      - if: github.event_name == 'workflow_dispatch'
         run: node scripts/review-submission.mjs probe
         env:
           CATALOGUE_REVIEW_SECRET: ${{ secrets.CATALOGUE_REVIEW_SECRET }}
