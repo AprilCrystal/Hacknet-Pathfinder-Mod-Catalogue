@@ -7,10 +7,18 @@
       "repositoryOwner": "MEMZ-CHROER",
       "description": "功能摘要：新增 76 条 coreutils 风格命令，支持管道、重定向、变量展开与命令替换。\n\n扩展作者用法：可用管道串接内置命令和 CSEL 命令，测试节点文件与终端谜题。插件只处理玩家输入。\n\n依赖、版本与使用限制：面向 Steam 原版 Hacknet（x86 / .NET Framework 4.7.2），需 BepInEx 5 和 Harmony 2。CSEL 可选。",
       "category": "玩法与扩展内容",
-      "version": null,
+      "version": "1.2.0",
       "supportedGameVersions": [],
-      "tags": [],
-      "repository": "https://github.com/MEMZ-CHROER/CoreutilsHN"
+      "tags": [
+        "Commands"
+      ],
+      "repository": "https://github.com/MEMZ-CHROER/CoreutilsHN",
+      "dependencies": [
+        {
+          "name": "BepInEx",
+          "url": "https://github.com/BepInEx/BepInEx"
+        }
+      ]
     },
     {
       "id": "hacknet-connected-hnc",
@@ -18,9 +26,12 @@
       "repositoryOwner": "LDTchara",
       "description": "功能摘要：同一扩展世界中的多人同步。\n\n扩展作者用法：可以围绕同一个节点网设计合作任务、分工和共享进度，由运行游戏的权威主机同步世界。\n\n依赖、版本与使用限制：作者应分别测试主机和加入者看到的任务条件、节点变化与存档恢复，第三方 Daemon 内部状态按实际支持验证。\n\n补充资料：\n- 作者指南: https://github.com/LDTchara/Hacknet-Connected/blob/pre-release/docs/Authors.md",
       "category": "联机与多人随机化",
-      "version": null,
+      "version": "1.0.0",
       "supportedGameVersions": [],
-      "tags": [],
+      "tags": [
+        "Multiplayer",
+        "Pathfinder"
+      ],
       "repository": "https://github.com/LDTchara/Hacknet-Connected",
       "dependencies": [
         {
@@ -40,7 +51,9 @@
       "category": "联机与多人随机化",
       "version": null,
       "supportedGameVersions": [],
-      "tags": [],
+      "tags": [
+        "Multiplayer"
+      ],
       "repository": "https://github.com/CTEHAW/TAXCrewLink"
     },
     {
@@ -51,7 +64,9 @@
       "category": "联机与多人随机化",
       "version": null,
       "supportedGameVersions": [],
-      "tags": [],
+      "tags": [
+        "Multiplayer"
+      ],
       "repository": "https://github.com/Spartan322/Hack-On-Net"
     },
     {
@@ -60,13 +75,20 @@
       "repositoryOwner": "AutumnRivers",
       "description": "功能摘要：跨游戏随机化与道具交换。\n\n扩展作者用法：适合参考如何把 Hacknet 的任务检查点与程序奖励纳入跨游戏随机化。\n\n依赖、版本与使用限制：自定义扩展接入时，需要核实其任务和奖励是否已在对应 APWorld 中定义。\n\n补充资料：\n- APWorld: https://github.com/AutumnRivers/Archipelago-Hacknet\n- 已归档的旧客户端: https://github.com/AutumnRivers/HacknetArchipelago-Legacy",
       "category": "联机与多人随机化",
-      "version": null,
+      "version": "1.0.3",
       "supportedGameVersions": [],
-      "tags": [],
+      "tags": [
+        "Archipelago",
+        "Pathfinder"
+      ],
       "repository": "https://github.com/AutumnRivers/HacknetAP",
       "dependencies": [
         {
           "id": "hacknet-pathfinder"
+        },
+        {
+          "name": "Hacknet APWorld (world generation)",
+          "url": "https://github.com/AutumnRivers/Archipelago-Hacknet/releases"
         }
       ]
     },
@@ -76,10 +98,22 @@
       "repositoryOwner": "AutumnRivers",
       "description": "功能摘要：存档持久化、游戏模式、扩展任务和表现工具。\n\n扩展作者用法：可为多阶段剧情保留自定义进度，用任务、过场和提示组织事件，也可用动态主题、任务图标和 RadioV3 做扩展专属表现。",
       "category": "玩法与扩展内容",
-      "version": null,
+      "version": "1.3.1",
       "supportedGameVersions": [],
-      "tags": [],
-      "repository": "https://github.com/AutumnRivers/StuxnetHN"
+      "tags": [
+        "Missions",
+        "Pathfinder"
+      ],
+      "repository": "https://github.com/AutumnRivers/StuxnetHN",
+      "dependencies": [
+        {
+          "id": "hacknet-pathfinder"
+        },
+        {
+          "name": "Hacknet - Labyrinths",
+          "url": "https://store.steampowered.com/app/521840/Hacknet/"
+        }
+      ]
     },
     {
       "id": "zerodaytoolkit-0dtk",
@@ -87,9 +121,12 @@
       "repositoryOwner": "prodzpod",
       "description": "功能摘要：游戏内命令、可执行程序、端口、网络与动作。\n\n扩展作者用法：可以设计多节点网络、可升级的工具链和受控追踪。\n\n依赖、版本与使用限制：部分命令会显著改变原版的解题流程，发布时应说明扩展启用了哪些命令，以及依赖哪个分支。\n\n补充资料：\n- 安装方式: https://github.com/prodzpod/ZeroDayToolKit/blob/main/INSTALL.md\n- TA fork: https://github.com/luis996/ZeroDayToolKitTA\n- WnCry fork: https://github.com/RSNongyao/ZeroDayToolKit-WnCry-Fork\n- Fayti fork: https://github.com/Fayti1703/Hacknet-0DTK",
       "category": "玩法与扩展内容",
-      "version": null,
+      "version": "1.0.4",
       "supportedGameVersions": [],
-      "tags": [],
+      "tags": [
+        "Commands",
+        "Pathfinder"
+      ],
       "repository": "https://github.com/prodzpod/ZeroDayToolKit",
       "dependencies": [
         {
@@ -103,9 +140,11 @@
       "repositoryOwner": "tenesiss",
       "description": "功能摘要：新增端口、游戏内破解程序、任务条件和动作。\n\n扩展作者用法：可用文件创建、复制、删除和玩家发言触发剧情，用积分作为任务门槛，或通过并行任务增加分支目标。",
       "category": "玩法与扩展内容",
-      "version": null,
+      "version": "0.3.1",
       "supportedGameVersions": [],
-      "tags": [],
+      "tags": [
+        "Ports"
+      ],
       "repository": "https://github.com/tenesiss/Hacknet-Pathfinder-XMOD-Dev"
     },
     {
@@ -114,10 +153,18 @@
       "repositoryOwner": "reeeeemo",
       "description": "功能摘要：自定义追踪、Forkbomb、文件复制保护和终端颜色。\n\n扩展作者用法：可给关键节点配专属追踪节奏，用复制保护制作文件获取限制，并让终端颜色反映剧情或节点状态。",
       "category": "玩法与扩展内容",
-      "version": null,
+      "version": "1.0.4",
       "supportedGameVersions": [],
-      "tags": [],
-      "repository": "https://github.com/reeeeemo/Galago"
+      "tags": [
+        "Ports",
+        "Pathfinder"
+      ],
+      "repository": "https://github.com/reeeeemo/Galago",
+      "dependencies": [
+        {
+          "id": "hacknet-pathfinder"
+        }
+      ]
     },
     {
       "id": "kernelextensions",
@@ -128,12 +175,24 @@
       "version": "0.7.0",
       "supportedGameVersions": [],
       "tags": [
-        "Utilities"
+        "Utilities",
+        "Pathfinder"
       ],
       "repository": "https://github.com/LDTchara/KernelExtensions",
       "dependencies": [
         {
           "id": "hacknet-pathfinder"
+        },
+        {
+          "name": "Hacknet - Labyrinths",
+          "url": "https://store.steampowered.com/app/521840/Hacknet/"
+        }
+      ],
+      "compatibilityEvidence": [
+        {
+          "target": "pathfinder",
+          "version": "5.3.4+",
+          "url": "https://github.com/LDTchara/KernelExtensions#readme"
         }
       ]
     },
@@ -143,9 +202,12 @@
       "repositoryOwner": "Dsl114514",
       "description": "功能摘要：动态壁纸、视频、扩展动作及外部运行器。\n\n扩展作者用法：可用主题视频和渲染缓存做动态场景，也可全屏显示节点地图。\n\n依赖、版本与使用限制：使用 Java、Python、QEMU 或视频功能时，按实际启用的功能核对玩家机器所需组件。\n\n补充资料：\n- LDTchara fork: https://github.com/LDTchara/TAXCore",
       "category": "玩法与扩展内容",
-      "version": null,
+      "version": "2.0.0",
       "supportedGameVersions": [],
-      "tags": [],
+      "tags": [
+        "Video",
+        "Pathfinder"
+      ],
       "repository": "https://github.com/Dsl114514/TAXCore",
       "dependencies": [
         {
@@ -159,10 +221,18 @@
       "repositoryOwner": "RSNongyao",
       "description": "功能摘要：新 Exe、端口机制、动作、Daemon 和任务目标。\n\n扩展作者用法：可以把游戏内端口前置条件和工具获取顺序设计成任务链。\n\n依赖、版本与使用限制：部分 Exe 与 0DTK 的端口联动，使用时把这项依赖写进发布说明。",
       "category": "玩法与扩展内容",
-      "version": null,
+      "version": "0.2.1",
       "supportedGameVersions": [],
-      "tags": [],
-      "repository": "https://github.com/RSNongyao/TempestGadgets"
+      "tags": [
+        "Ports",
+        "Pathfinder"
+      ],
+      "repository": "https://github.com/RSNongyao/TempestGadgets",
+      "dependencies": [
+        {
+          "id": "hacknet-pathfinder"
+        }
+      ]
     },
     {
       "id": "luminousgallery",
@@ -170,10 +240,18 @@
       "repositoryOwner": "Luminous-BitLiu",
       "description": "功能摘要：自定义端口、带独立表现的 Exe、动作、Daemon 和目标。\n\n扩展作者用法：可以将特色工具和剧情反馈组合起来。例如让特定 Exe 的运行触发游戏内反制，并把它纳入任务步骤。",
       "category": "玩法与扩展内容",
-      "version": null,
+      "version": "1.0-MOD",
       "supportedGameVersions": [],
-      "tags": [],
-      "repository": "https://github.com/Luminous-BitLiu/LuminousGallery"
+      "tags": [
+        "Ports",
+        "Pathfinder"
+      ],
+      "repository": "https://github.com/Luminous-BitLiu/LuminousGallery",
+      "dependencies": [
+        {
+          "id": "hacknet-pathfinder"
+        }
+      ]
     },
     {
       "id": "binary01",
@@ -183,8 +261,16 @@
       "category": "玩法与扩展内容",
       "version": null,
       "supportedGameVersions": [],
-      "tags": [],
-      "repository": "https://github.com/Dsl114514/Binary01"
+      "tags": [
+        "Ports",
+        "Pathfinder"
+      ],
+      "repository": "https://github.com/Dsl114514/Binary01",
+      "dependencies": [
+        {
+          "id": "hacknet-pathfinder"
+        }
+      ]
     },
     {
       "id": "kt0startup",
@@ -192,10 +278,18 @@
       "repositoryOwner": "Err0r233",
       "description": "功能摘要：为 KT0 扩展提供 Exe、游戏内端口机制、命令与 Daemon。\n\n扩展作者用法：可参考它如何把多种游戏内服务、专用工具和 Daemon 绑成关卡流程。\n\n依赖、版本与使用限制：复用时核对扩展随附的资源及目标版本。",
       "category": "玩法与扩展内容",
-      "version": null,
+      "version": "1.2.1",
       "supportedGameVersions": [],
-      "tags": [],
-      "repository": "https://github.com/Err0r233/Hacknet-Pathfinder-KT0Startup"
+      "tags": [
+        "Ports",
+        "Pathfinder"
+      ],
+      "repository": "https://github.com/Err0r233/Hacknet-Pathfinder-KT0Startup",
+      "dependencies": [
+        {
+          "id": "hacknet-pathfinder"
+        }
+      ]
     },
     {
       "id": "srporttoolkit",
@@ -205,8 +299,16 @@
       "category": "玩法与扩展内容",
       "version": null,
       "supportedGameVersions": [],
-      "tags": [],
-      "repository": "https://github.com/HNZQG/SRPortToolkit"
+      "tags": [
+        "Ports",
+        "Pathfinder"
+      ],
+      "repository": "https://github.com/HNZQG/SRPortToolkit",
+      "dependencies": [
+        {
+          "id": "hacknet-pathfinder"
+        }
+      ]
     },
     {
       "id": "lunarospathfinder",
@@ -216,8 +318,23 @@
       "category": "玩法与扩展内容",
       "version": null,
       "supportedGameVersions": [],
-      "tags": [],
-      "repository": "https://github.com/AutumnRivers/LunarOSPathfinder"
+      "tags": [
+        "Daemon",
+        "Pathfinder"
+      ],
+      "repository": "https://github.com/AutumnRivers/LunarOSPathfinder",
+      "dependencies": [
+        {
+          "id": "hacknet-pathfinder"
+        }
+      ],
+      "compatibilityEvidence": [
+        {
+          "target": "pathfinder",
+          "version": "5.3.0",
+          "url": "https://github.com/AutumnRivers/LunarOSPathfinder#readme"
+        }
+      ]
     },
     {
       "id": "hollow-zero",
@@ -227,7 +344,9 @@
       "category": "玩法与扩展内容",
       "version": null,
       "supportedGameVersions": [],
-      "tags": [],
+      "tags": [
+        "Roguelike"
+      ],
       "repository": "https://github.com/AutumnRivers/HollowZero"
     },
     {
@@ -236,10 +355,18 @@
       "repositoryOwner": "Yekong995",
       "description": "功能摘要：学习型 Mod，提供游戏内端口、代理等便捷命令。\n\n扩展作者用法：在作者测试环境里可用于跳过常规步骤、快速进入剧情检查点。将其交给玩家会改变闯关门槛。",
       "category": "玩法与扩展内容",
-      "version": null,
+      "version": "2.1.0",
       "supportedGameVersions": [],
-      "tags": [],
-      "repository": "https://github.com/Yekong995/HacknetMod"
+      "tags": [
+        "Ports",
+        "Pathfinder"
+      ],
+      "repository": "https://github.com/Yekong995/HacknetMod",
+      "dependencies": [
+        {
+          "id": "hacknet-pathfinder"
+        }
+      ]
     },
     {
       "id": "autohack",
@@ -247,10 +374,18 @@
       "repositoryOwner": "High-cla",
       "description": "功能摘要：控制面板自动执行游戏内节点操作。\n\n扩展作者用法：可作为自动化游玩和作者测试工具，用来检查剧情是否依赖玩家手敲某条命令，或在短时间内跑过重复节点流程。",
       "category": "玩法与扩展内容",
-      "version": null,
+      "version": "1.45.0",
       "supportedGameVersions": [],
-      "tags": [],
-      "repository": "https://github.com/High-cla/Hacknet-AutoHack"
+      "tags": [
+        "Automation",
+        "Pathfinder"
+      ],
+      "repository": "https://github.com/High-cla/Hacknet-AutoHack",
+      "dependencies": [
+        {
+          "id": "hacknet-pathfinder"
+        }
+      ]
     },
     {
       "id": "aptmod",
@@ -260,8 +395,16 @@
       "category": "玩法与扩展内容",
       "version": null,
       "supportedGameVersions": [],
-      "tags": [],
-      "repository": "https://github.com/HacknetApex/Apt--Hacknet-Pathfinder-MOD"
+      "tags": [
+        "Packages",
+        "Pathfinder"
+      ],
+      "repository": "https://github.com/HacknetApex/Apt--Hacknet-Pathfinder-MOD",
+      "dependencies": [
+        {
+          "id": "hacknet-pathfinder"
+        }
+      ]
     },
     {
       "id": "burpsuite-mod",
@@ -271,8 +414,16 @@
       "category": "玩法与扩展内容",
       "version": null,
       "supportedGameVersions": [],
-      "tags": [],
-      "repository": "https://github.com/HacknetApex/Burpsuite----Hacknet-Pathfinder-MOD"
+      "tags": [
+        "Proxy",
+        "Pathfinder"
+      ],
+      "repository": "https://github.com/HacknetApex/Burpsuite----Hacknet-Pathfinder-MOD",
+      "dependencies": [
+        {
+          "id": "hacknet-pathfinder"
+        }
+      ]
     },
     {
       "id": "csel-extension",
@@ -280,10 +431,22 @@
       "repositoryOwner": "MEMZ-CHROER",
       "description": "功能摘要：游戏内终端管理工具箱，提供搜索、状态查看和便捷操作。\n\n扩展作者用法：适合作者检查节点与文件是否按预期生成。若作为玩家工具，需留意搜索和便捷命令对谜题的影响。\n\n补充资料：\n- 兼顾 OpenHacknet 的 CSELMod: https://github.com/MEMZ-CHROER/CSELMod",
       "category": "玩法与扩展内容",
-      "version": null,
+      "version": "1.9.0",
       "supportedGameVersions": [],
-      "tags": [],
-      "repository": "https://github.com/MEMZ-CHROER/CSEL-MOD"
+      "tags": [
+        "Commands"
+      ],
+      "repository": "https://github.com/MEMZ-CHROER/CSEL-MOD",
+      "dependencies": [
+        {
+          "name": "BepInEx 5",
+          "url": "https://github.com/BepInEx/BepInEx"
+        },
+        {
+          "name": "Harmony 2",
+          "url": "https://github.com/pardeike/Harmony"
+        }
+      ]
     },
     {
       "id": "kernel-upgrade",
@@ -293,8 +456,16 @@
       "category": "玩法与扩展内容",
       "version": null,
       "supportedGameVersions": [],
-      "tags": [],
-      "repository": "https://github.com/Fayti1703/Hacknet-Kernel-Upgrade"
+      "tags": [
+        "Gameplay",
+        "Pathfinder"
+      ],
+      "repository": "https://github.com/Fayti1703/Hacknet-Kernel-Upgrade",
+      "dependencies": [
+        {
+          "id": "hacknet-pathfinder"
+        }
+      ]
     },
     {
       "id": "schizonet",
@@ -304,7 +475,9 @@
       "category": "玩法与扩展内容",
       "version": null,
       "supportedGameVersions": [],
-      "tags": [],
+      "tags": [
+        "Themes"
+      ],
       "repository": "https://github.com/markverb1/SchizoNet"
     },
     {
@@ -315,8 +488,15 @@
       "category": "玩法与扩展内容",
       "version": null,
       "supportedGameVersions": [],
-      "tags": [],
-      "repository": "https://github.com/NORTCHOT/project-eclipse"
+      "tags": [
+        "Pathfinder"
+      ],
+      "repository": "https://github.com/NORTCHOT/project-eclipse",
+      "dependencies": [
+        {
+          "id": "hacknet-pathfinder"
+        }
+      ]
     },
     {
       "id": "kernelfix",
@@ -328,7 +508,10 @@
       "supportedGameVersions": [
         "5.3.4"
       ],
-      "tags": [],
+      "tags": [
+        "Fixes",
+        "Pathfinder"
+      ],
       "repository": "https://github.com/LDTchara/KernelFix",
       "dependencies": [
         {
@@ -342,10 +525,25 @@
       "repositoryOwner": "zersiax",
       "description": "功能摘要：屏幕阅读器播报、键盘导航和游戏状态提示。\n\n扩展作者用法：可用它检查扩展的任务线索能否依靠文字、可聚焦控件和可播报状态完成。\n\n依赖、版本与使用限制：扩展自定义界面的可访问性需逐个实测。",
       "category": "界面、便利功能与修复",
-      "version": null,
+      "version": "0.1.1-alpha",
       "supportedGameVersions": [],
-      "tags": [],
-      "repository": "https://github.com/zersiax/HacknetAccess"
+      "tags": [
+        "Accessibility",
+        "Pathfinder"
+      ],
+      "repository": "https://github.com/zersiax/HacknetAccess",
+      "dependencies": [
+        {
+          "id": "hacknet-pathfinder"
+        }
+      ],
+      "compatibilityEvidence": [
+        {
+          "target": "pathfinder",
+          "version": "5.3.4",
+          "url": "https://github.com/zersiax/HacknetAccess#readme"
+        }
+      ]
     },
     {
       "id": "hacknetime",
@@ -353,9 +551,12 @@
       "repositoryOwner": "LDTchara",
       "description": "功能摘要：终端输入法、组合文本和候选框。\n\n扩展作者用法：适合需要输入中文口令或命令参数的扩展。\n\n依赖、版本与使用限制：旧版 KernelFix 含重叠功能，项目说明同时加载 TAXCoreCNfix 会引起输入冲突。\n\n补充资料：\n- TAXCore-CN-fix: https://github.com/Dsl114514/TAXCore-CN-fix",
       "category": "界面、便利功能与修复",
-      "version": null,
+      "version": "1.0.1",
       "supportedGameVersions": [],
-      "tags": [],
+      "tags": [
+        "IME",
+        "Pathfinder"
+      ],
       "repository": "https://github.com/LDTchara/HacknetIME",
       "dependencies": [
         {
@@ -369,10 +570,18 @@
       "repositoryOwner": "fengxu-30338",
       "description": "功能摘要：扩展字体、字号和字体组切换。\n\n扩展作者用法：可按语言投放字体并处理字形覆盖，也可用字体组配合剧情主题切换。检查终端和窄面板在不同字体下的换行、字宽和截断。\n\n补充资料：\n- 已迁移的 ChineseSupport: https://github.com/fengxu-30338/HacknetChineseSupport\n- UTF-16 修复 fork: https://github.com/LDTchara/HacknetFontReplace_UTF16Fix",
       "category": "界面、便利功能与修复",
-      "version": null,
+      "version": "1.0.2",
       "supportedGameVersions": [],
-      "tags": [],
-      "repository": "https://github.com/fengxu-30338/HacknetFontReplace"
+      "tags": [
+        "Fonts",
+        "Pathfinder"
+      ],
+      "repository": "https://github.com/fengxu-30338/HacknetFontReplace",
+      "dependencies": [
+        {
+          "id": "hacknet-pathfinder"
+        }
+      ]
     },
     {
       "id": "hacknet-irc-enhancements",
@@ -380,9 +589,12 @@
       "repositoryOwner": "LDTchara",
       "description": "功能摘要：IRC 日志滚动、快捷跳转和负延迟时间戳修复。\n\n扩展作者用法：偏 IRC 叙事的扩展可用它测试长对话回看体验。重要线索仍应按实际配置确认在日志裁剪后的可读性。",
       "category": "界面、便利功能与修复",
-      "version": null,
+      "version": "1.0.3",
       "supportedGameVersions": [],
-      "tags": [],
+      "tags": [
+        "IRC",
+        "Pathfinder"
+      ],
       "repository": "https://github.com/LDTchara/Hacknet-IRC-Enhancements",
       "dependencies": [
         {
@@ -398,8 +610,16 @@
       "category": "界面、便利功能与修复",
       "version": null,
       "supportedGameVersions": [],
-      "tags": [],
-      "repository": "https://github.com/abluescarab/HacknetIRCLink"
+      "tags": [
+        "IRC",
+        "Pathfinder"
+      ],
+      "repository": "https://github.com/abluescarab/HacknetIRCLink",
+      "dependencies": [
+        {
+          "id": "hacknet-pathfinder"
+        }
+      ]
     },
     {
       "id": "mainmenumusicreplacer",
@@ -411,8 +631,16 @@
       "supportedGameVersions": [
         "5.3.4"
       ],
-      "tags": [],
-      "repository": "https://github.com/LDTchara/Hacknet-MainMenuMusicReplacer"
+      "tags": [
+        "Music",
+        "Pathfinder"
+      ],
+      "repository": "https://github.com/LDTchara/Hacknet-MainMenuMusicReplacer",
+      "dependencies": [
+        {
+          "id": "hacknet-pathfinder"
+        }
+      ]
     },
     {
       "id": "hnextensionsearch",
@@ -420,10 +648,18 @@
       "repositoryOwner": "AutumnRivers",
       "description": "功能摘要：扩展列表搜索。\n\n扩展作者用法：适合装了大量扩展或保留多个测试副本的作者，可按名称迅速定位并打开测试项目。",
       "category": "界面、便利功能与修复",
-      "version": null,
+      "version": "1.0.0",
       "supportedGameVersions": [],
-      "tags": [],
-      "repository": "https://github.com/AutumnRivers/HNExtensionSearch"
+      "tags": [
+        "Search"
+      ],
+      "repository": "https://github.com/AutumnRivers/HNExtensionSearch",
+      "dependencies": [
+        {
+          "name": "BepInEx",
+          "url": "https://github.com/BepInEx/BepInEx"
+        }
+      ]
     },
     {
       "id": "alias-mod",
@@ -431,10 +667,18 @@
       "repositoryOwner": "abluescarab",
       "description": "功能摘要：为游戏终端命令设置别名。\n\n扩展作者用法：作者可以缩短反复执行的调试命令。\n\n依赖、版本与使用限制：若任务要玩家使用别名，先核对重启后是否正确恢复，仓库记载 Pathfinder 5.0.1 存在自动重载问题。",
       "category": "界面、便利功能与修复",
-      "version": null,
+      "version": "5.0",
       "supportedGameVersions": [],
-      "tags": [],
-      "repository": "https://github.com/abluescarab/hacknet-AliasMod"
+      "tags": [
+        "Commands",
+        "Pathfinder"
+      ],
+      "repository": "https://github.com/abluescarab/hacknet-AliasMod",
+      "dependencies": [
+        {
+          "id": "hacknet-pathfinder"
+        }
+      ]
     },
     {
       "id": "hacknetrichpresence",
@@ -442,10 +686,18 @@
       "repositoryOwner": "Windows10CE",
       "description": "功能摘要：向 Discord 提供 Hacknet 活动状态。\n\n扩展作者用法：适合希望展示 Hacknet 游玩活动的玩家或演示环境。\n\n依赖、版本与使用限制：公开 README 主要说明 Pathfinder 依赖，扩展自定义状态接口尚未从文档确认。",
       "category": "界面、便利功能与修复",
-      "version": null,
+      "version": "1.0",
       "supportedGameVersions": [],
-      "tags": [],
-      "repository": "https://github.com/Windows10CE/HacknetRichPresence"
+      "tags": [
+        "Discord",
+        "Pathfinder"
+      ],
+      "repository": "https://github.com/Windows10CE/HacknetRichPresence",
+      "dependencies": [
+        {
+          "id": "hacknet-pathfinder"
+        }
+      ]
     },
     {
       "id": "scrollablewarningmod",
@@ -455,8 +707,16 @@
       "category": "界面、便利功能与修复",
       "version": null,
       "supportedGameVersions": [],
-      "tags": [],
-      "repository": "https://github.com/HacknetApex/ScrollableWarningMod-Pathfinder-HacknetMOD"
+      "tags": [
+        "UI",
+        "Pathfinder"
+      ],
+      "repository": "https://github.com/HacknetApex/ScrollableWarningMod-Pathfinder-HacknetMOD",
+      "dependencies": [
+        {
+          "id": "hacknet-pathfinder"
+        }
+      ]
     },
     {
       "id": "linuxlogin",
@@ -466,8 +726,16 @@
       "category": "界面、便利功能与修复",
       "version": null,
       "supportedGameVersions": [],
-      "tags": [],
-      "repository": "https://github.com/HacknetApex/LinuxLogin-Hacknet-Pathfinder-MOD"
+      "tags": [
+        "UI",
+        "Pathfinder"
+      ],
+      "repository": "https://github.com/HacknetApex/LinuxLogin-Hacknet-Pathfinder-MOD",
+      "dependencies": [
+        {
+          "id": "hacknet-pathfinder"
+        }
+      ]
     },
     {
       "id": "fastosstartupmod",
@@ -475,9 +743,11 @@
       "repositoryOwner": "oxygencraft",
       "description": "功能摘要：跳过开机文字、Bit 讲话及教程。\n\n扩展作者用法：适合验证旧环境中的快速启动体验，也可用于排查扩展的开场是否依赖被跳过的步骤。\n\n依赖、版本与使用限制：该项目已归档并使用旧版 Pathfinder API。",
       "category": "界面、便利功能与修复",
-      "version": null,
+      "version": "1.0",
       "supportedGameVersions": [],
-      "tags": [],
+      "tags": [
+        "Startup"
+      ],
       "repository": "https://github.com/oxygencraft/FastOSStartupMod"
     },
     {
@@ -488,7 +758,9 @@
       "category": "界面、便利功能与修复",
       "version": null,
       "supportedGameVersions": [],
-      "tags": [],
+      "tags": [
+        "Wallpaper"
+      ],
       "repository": "https://github.com/AprilCrystal/Hacknet-RtSp-Wallpaper"
     },
     {
@@ -497,9 +769,12 @@
       "repositoryOwner": "fengxu-30338",
       "description": "功能摘要：热重载部分游戏对象和扩展文件。\n\n扩展作者用法：编辑节点、任务和相关内容后，可直接在游戏里检查效果，缩短反复进出扩展的时间。\n\n依赖、版本与使用限制：该插件按文档全局安装，测试最终包时还应走一次正常加载。",
       "category": "开发、调试与桥接",
-      "version": null,
+      "version": "1.0.4",
       "supportedGameVersions": [],
-      "tags": [],
+      "tags": [
+        "Development",
+        "Pathfinder"
+      ],
       "repository": "https://github.com/fengxu-30338/HacknetHotReplace",
       "dependencies": [
         {
@@ -513,10 +788,18 @@
       "repositoryOwner": "fengxu-30338",
       "description": "功能摘要：按语言为扩展属性选择本地化内容。\n\n扩展作者用法：适合把多语言节点名、提示或其他受支持属性维护在同一份扩展里，分别验证目标语言及默认文本。",
       "category": "开发、调试与桥接",
-      "version": null,
+      "version": "1.0.1",
       "supportedGameVersions": [],
-      "tags": [],
-      "repository": "https://github.com/fengxu-30338/HacknetExtensioni18n"
+      "tags": [
+        "Localization",
+        "Pathfinder"
+      ],
+      "repository": "https://github.com/fengxu-30338/HacknetExtensioni18n",
+      "dependencies": [
+        {
+          "id": "hacknet-pathfinder"
+        }
+      ]
     },
     {
       "id": "webview2forhacknet",
@@ -524,10 +807,22 @@
       "repositoryOwner": "fengxu-30338",
       "description": "功能摘要：在游戏内嵌入并交互 HTML。\n\n扩展作者用法：可用网页做自定义面板、日志读物或交互谜题。\n\n依赖、版本与使用限制：它依赖 Windows WebView2，面向跨平台发布时应为相同剧情信息准备可用的替代入口。",
       "category": "开发、调试与桥接",
-      "version": null,
+      "version": "1.0.1",
       "supportedGameVersions": [],
-      "tags": [],
-      "repository": "https://github.com/fengxu-30338/Webview2ForHacknet"
+      "tags": [
+        "WebView2",
+        "Pathfinder"
+      ],
+      "repository": "https://github.com/fengxu-30338/Webview2ForHacknet",
+      "dependencies": [
+        {
+          "id": "hacknet-pathfinder"
+        },
+        {
+          "name": "Microsoft Edge WebView2",
+          "url": "https://developer.microsoft.com/microsoft-edge/webview2/"
+        }
+      ]
     },
     {
       "id": "hacknetthemeeditor",
@@ -535,9 +830,11 @@
       "repositoryOwner": "AutumnRivers",
       "description": "功能摘要：在游戏内实时编辑主题。\n\n扩展作者用法：可边看终端、节点图和面板边调整扩展配色。最终用实际扩展加载导出的主题来验证效果。",
       "category": "开发、调试与桥接",
-      "version": null,
+      "version": "1.0.2",
       "supportedGameVersions": [],
-      "tags": [],
+      "tags": [
+        "Themes"
+      ],
       "repository": "https://github.com/AutumnRivers/HacknetThemeEditor"
     },
     {
@@ -546,9 +843,11 @@
       "repositoryOwner": "AprilCrystal",
       "description": "功能摘要：提供操作磁盘文件的扩展 Action。\n\n扩展作者用法：可把报告或日志生成到磁盘上，作为外部交互道具。\n\n依赖、版本与使用限制：按项目文档核对路径基准，发布时向玩家讲清会生成或修改哪些文件。",
       "category": "开发、调试与桥接",
-      "version": null,
+      "version": "1.2",
       "supportedGameVersions": [],
-      "tags": [],
+      "tags": [
+        "Files"
+      ],
       "repository": "https://github.com/AprilCrystal/Hacknet-Mod-RtSpFileEditor"
     },
     {
@@ -557,10 +856,18 @@
       "repositoryOwner": "oxygencraft",
       "description": "功能摘要：为 Hacknet 加入调试命令。\n\n扩展作者用法：有助于旧扩展快速定位问题、跳过重复操作和观察运行状态。\n\n依赖、版本与使用限制：作者已停止主要功能开发，适合作历史工具参考。",
       "category": "开发、调试与桥接",
-      "version": null,
+      "version": "1.7.5b",
       "supportedGameVersions": [],
-      "tags": [],
-      "repository": "https://github.com/oxygencraft/DebugMod"
+      "tags": [
+        "Debugging",
+        "Pathfinder"
+      ],
+      "repository": "https://github.com/oxygencraft/DebugMod",
+      "dependencies": [
+        {
+          "id": "hacknet-pathfinder"
+        }
+      ]
     },
     {
       "id": "debugfinder",
@@ -568,10 +875,18 @@
       "repositoryOwner": "Fayti1703",
       "description": "功能摘要：带专用补丁器与游戏 DLL 的扩展调试工具。\n\n扩展作者用法：可用于旧版本扩展的调试与问题定位。\n\n依赖、版本与使用限制：安装会使用额外补丁器，先在独立测试游戏副本核对目标版本。",
       "category": "开发、调试与桥接",
-      "version": null,
+      "version": "0.7.1",
       "supportedGameVersions": [],
-      "tags": [],
-      "repository": "https://github.com/Fayti1703/Hacknet-deBugFinder"
+      "tags": [
+        "Debugging",
+        "Pathfinder"
+      ],
+      "repository": "https://github.com/Fayti1703/Hacknet-deBugFinder",
+      "dependencies": [
+        {
+          "id": "hacknet-pathfinder"
+        }
+      ]
     },
     {
       "id": "hnpf-mcp",
@@ -579,10 +894,18 @@
       "repositoryOwner": "LDTchara",
       "description": "功能摘要：通过游戏内桥接插件和 MCP 暴露游戏状态、操作和模组连接器。\n\n扩展作者用法：可编写外部 QA 流程读取节点、执行游戏动作，并通过连接器检查自定义模组。适合测试剧情路径和记录可复查的运行结果。",
       "category": "开发、调试与桥接",
-      "version": null,
+      "version": "0.2.0",
       "supportedGameVersions": [],
-      "tags": [],
-      "repository": "https://github.com/LDTchara/HNPF-MCP"
+      "tags": [
+        "MCP",
+        "Pathfinder"
+      ],
+      "repository": "https://github.com/LDTchara/HNPF-MCP",
+      "dependencies": [
+        {
+          "id": "hacknet-pathfinder"
+        }
+      ]
     },
     {
       "id": "hacknetpathfinderbridge",
@@ -592,8 +915,20 @@
       "category": "开发、调试与桥接",
       "version": null,
       "supportedGameVersions": [],
-      "tags": [],
-      "repository": "https://github.com/AprilCrystal/HacknetPathfinderBridge"
+      "tags": [
+        "MCP",
+        "Pathfinder"
+      ],
+      "repository": "https://github.com/AprilCrystal/HacknetPathfinderBridge",
+      "dependencies": [
+        {
+          "id": "hacknet-pathfinder"
+        },
+        {
+          "name": ".NET 10 Runtime (Host)",
+          "url": "https://dotnet.microsoft.com/en-us/download/dotnet/10.0"
+        }
+      ]
     },
     {
       "id": "variablevixen-hacknetmods",
@@ -603,7 +938,9 @@
       "category": "开发、调试与桥接",
       "version": null,
       "supportedGameVersions": [],
-      "tags": [],
+      "tags": [
+        "Plugins"
+      ],
       "repository": "https://github.com/VariableVixen/HacknetMods"
     },
     {
@@ -614,7 +951,9 @@
       "category": "实验项目、剧情扩展与工具",
       "version": null,
       "supportedGameVersions": [],
-      "tags": [],
+      "tags": [
+        "Daemon"
+      ],
       "repository": "https://github.com/geekkid1/HNPlugin"
     },
     {
@@ -625,8 +964,26 @@
       "category": "实验项目、剧情扩展与工具",
       "version": null,
       "supportedGameVersions": [],
-      "tags": [],
-      "repository": "https://github.com/DeveloperZo/hacknet_gatekeeper_protocol"
+      "tags": [
+        "Roguelike",
+        "Pathfinder"
+      ],
+      "repository": "https://github.com/DeveloperZo/hacknet_gatekeeper_protocol",
+      "dependencies": [
+        {
+          "id": "hacknet-pathfinder"
+        },
+        {
+          "id": "zerodaytoolkit-0dtk"
+        }
+      ],
+      "compatibilityEvidence": [
+        {
+          "target": "pathfinder",
+          "version": "5.3.2+",
+          "url": "https://github.com/DeveloperZo/hacknet_gatekeeper_protocol#readme"
+        }
+      ]
     },
     {
       "id": "hacknet-pathfinder",
@@ -634,9 +991,11 @@
       "repositoryOwner": "Arkhist",
       "description": "功能摘要：Hacknet 的加载器及模组 API。\n\n扩展作者用法：根据 Mod 文档区分随扩展加载的插件与须放进游戏全局插件目录的工具。\n\n依赖、版本与使用限制：选择插件发行版之前先确认玩家使用的 Pathfinder 版本。\n\n补充资料：\n- 作者文档: https://arkhist.github.io/Hacknet-Pathfinder/mod/start/",
       "category": "实验项目、剧情扩展与工具",
-      "version": null,
+      "version": "5.3.4",
       "supportedGameVersions": [],
-      "tags": [],
+      "tags": [
+        "API"
+      ],
       "repository": "https://github.com/Arkhist/Hacknet-Pathfinder"
     },
     {
@@ -647,7 +1006,9 @@
       "category": "实验项目、剧情扩展与工具",
       "version": null,
       "supportedGameVersions": [],
-      "tags": [],
+      "tags": [
+        ".NET9"
+      ],
       "repository": "https://github.com/MEMZ-CHROER/Pathfinder.net9"
     },
     {
@@ -656,9 +1017,11 @@
       "repositoryOwner": "abluescarab",
       "description": "功能摘要：从 GitHub 或本地管理 Pathfinder Mod 的独立程序，仓库已归档。\n\n扩展作者用法：适合作为历史分发工具参考，能看到以前如何从仓库组织和管理玩家端 Mod。\n\n依赖、版本与使用限制：仓库已归档。",
       "category": "实验项目、剧情扩展与工具",
-      "version": null,
+      "version": "1.0.0-alpha",
       "supportedGameVersions": [],
-      "tags": [],
+      "tags": [
+        "Management"
+      ],
       "repository": "https://github.com/abluescarab/hacknet-ModManager"
     },
     {
@@ -667,9 +1030,11 @@
       "repositoryOwner": "XeraFang-Solutions",
       "description": "功能摘要：独立的扩展可视化编辑器。\n\n扩展作者用法：可浏览关联节点、编辑扩展并验证引用。它支持 Pathfinder 自定义标签的 schema，并可与 HacknetHotReplace 联动测试。",
       "category": "实验项目、剧情扩展与工具",
-      "version": null,
+      "version": "2.1.1",
       "supportedGameVersions": [],
-      "tags": [],
+      "tags": [
+        "Editor"
+      ],
       "repository": "https://github.com/XeraFang-Solutions/VRift"
     },
     {
@@ -680,8 +1045,16 @@
       "category": "界面、便利功能与修复",
       "version": null,
       "supportedGameVersions": [],
-      "tags": [],
-      "repository": "https://github.com/AprilCrystal/NameSpaceFixForHacknet"
+      "tags": [
+        "Fixes",
+        "Pathfinder"
+      ],
+      "repository": "https://github.com/AprilCrystal/NameSpaceFixForHacknet",
+      "dependencies": [
+        {
+          "id": "hacknet-pathfinder"
+        }
+      ]
     }
   ]
 }
