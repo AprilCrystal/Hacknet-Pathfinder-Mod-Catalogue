@@ -870,23 +870,26 @@
       ]
     },
     {
-      "id": "debugfinder",
-      "name": "deBugFinder",
-      "repositoryOwner": "Fayti1703",
-      "description": "功能摘要：带专用补丁器与游戏 DLL 的扩展调试工具。\n\n扩展作者用法：可用于旧版本扩展的调试与问题定位。\n\n依赖、版本与使用限制：安装会使用额外补丁器，先在独立测试游戏副本核对目标版本。",
-      "category": "开发、调试与桥接",
-      "version": "0.7.1",
-      "supportedGameVersions": [],
-      "tags": [
-        "Debugging",
-        "Pathfinder"
-      ],
-      "repository": "https://github.com/Fayti1703/Hacknet-deBugFinder",
       "dependencies": [
         {
           "id": "hacknet-pathfinder"
         }
-      ]
+      ],
+      "id": "debugfinder",
+      "name": "deBugFinder",
+      "repositoryOwner": "Fayti1703",
+      "description": "功能摘要：专门用来调试用的旧版Pathfinder。\n\n扩展作者用法：不建议使用，且目前没有公开已知的使用了旧版Pathfinder的扩展。想要使用模组的扩展作者应基于最新版Pathfinder来进行扩展制作。\n\n依赖、版本与使用限制：依赖的游戏版本未知，模组开发者可以参考其调试相关的代码。不建议实际投入使用。",
+      "category": "开发、调试与桥接",
+      "version": "0.7.1",
+      "supportedGameVersions": [
+        "未知"
+      ],
+      "tags": [
+        "Debugging",
+        "API",
+        "Obsolete"
+      ],
+      "repository": "https://github.com/Fayti1703/Hacknet-deBugFinder"
     },
     {
       "id": "hnpf-mcp",
