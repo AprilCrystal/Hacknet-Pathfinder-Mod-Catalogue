@@ -17,13 +17,14 @@ jobs:
     timeout-minutes: 10
     steps:
       # Never check out PR branches or execute contributor-supplied code here.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: main
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
+          package-manager-cache: false
       - run: node --test scripts/test-identity.mjs
       - run: node scripts/review-submission.mjs credits
         env:

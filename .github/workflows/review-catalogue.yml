@@ -41,13 +41,14 @@ jobs:
       deletion_base: ${{ steps.review.outputs.deletion_base }}
       deletion_result: ${{ steps.review.outputs.deletion_result }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: main
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
+          package-manager-cache: false
       - id: review
         run: node scripts/review-submission.mjs review
         env:
@@ -66,13 +67,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: main
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
+          package-manager-cache: false
       - run: node scripts/review-submission.mjs sync
         env:
           GITHUB_TOKEN: ${{ github.token }}
